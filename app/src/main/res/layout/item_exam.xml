@@ -5,20 +5,20 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="16dp"
-    android:layout_marginVertical="8dp"
+    android:layout_marginVertical="7dp"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardCornerRadius="20dp"
-    app:cardElevation="3dp"
-    app:cardBackgroundColor="@color/cardBackground"
-    app:strokeColor="@color/dividerColor"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="1dp"
+    app:cardBackgroundColor="@color/ql_surface_lowest"
+    app:strokeColor="@color/ql_outline_variant"
     app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="20dp">
+        android:padding="18dp">
 
         <LinearLayout
             android:id="@+id/layoutBadges"
@@ -34,91 +34,96 @@
                 android:id="@+id/tvExamBadge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_badge_exam_type"
+                android:background="@drawable/ql_pill_blue_soft"
+                android:fontFamily="monospace"
                 android:paddingHorizontal="10dp"
-                android:paddingVertical="5dp"
-                android:textColor="@color/colorPrimary"
-                android:textSize="12sp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/ql_primary"
+                android:textSize="10sp"
                 android:textStyle="bold"
-                tools:text="🇬🇧 IELTS • C1" />
+                tools:text="IELTS ACADEMIC" />
 
             <TextView
                 android:id="@+id/tvDifficultyBadge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_badge_exam_type"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/ql_pill_amber"
+                android:fontFamily="monospace"
                 android:paddingHorizontal="9dp"
-                android:paddingVertical="5dp"
-                android:textColor="@color/textColorSecondary"
-                android:textSize="11sp"
+                android:paddingVertical="4dp"
+                android:textColor="@color/ql_amber"
+                android:textSize="10sp"
                 android:textStyle="bold"
-                tools:text="⚡ Hard" />
+                tools:text="Target 7.5+" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvScore"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge_success"
+            android:background="@drawable/ql_pill_emerald"
+            android:fontFamily="monospace"
             android:paddingHorizontal="10dp"
-            android:paddingVertical="5dp"
-            android:textColor="@color/colorOnSuccess"
-            android:textSize="12sp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/ql_emerald"
+            android:textSize="11sp"
             android:textStyle="bold"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:visibility="visible"
-            tools:text="✓ %85" />
+            tools:text="✓ 88%" />
 
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:textColor="@color/textColorPrimary"
-            android:textSize="18sp"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/ql_navy"
+            android:textSize="16sp"
             android:textStyle="bold"
-            android:lineSpacingExtra="3dp"
+            android:lineSpacingExtra="2dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/layoutBadges"
-            tools:text="IELTS Academic: Reading &amp; Lexical Resource" />
+            tools:text="IELTS Academic: Band 8+ Discourse &amp; Precision" />
 
         <View
             android:id="@+id/dividerExam"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="16dp"
-            android:background="@color/dividerColor"
+            android:layout_marginTop="14dp"
+            android:background="@color/ql_outline_variant"
             app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
         <TextView
             android:id="@+id/tvDetails"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:textColor="@color/textColorSecondary"
-            android:textSize="13sp"
+            android:layout_marginTop="12dp"
+            android:fontFamily="monospace"
+            android:textColor="@color/ql_outline"
+            android:textSize="11sp"
             android:gravity="center_vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/tvStartAction"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/dividerExam"
-            tools:text="📝 10 Soru • ⏱️ 15 Dk" />
+            tools:text="20m • 8 Qs" />
 
         <TextView
             android:id="@+id/tvStartAction"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge_exam_type"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/ql_btn_cobalt"
             android:paddingHorizontal="16dp"
-            android:paddingVertical="7dp"
-            android:textColor="@color/colorPrimary"
-            android:textSize="13sp"
+            android:paddingVertical="8dp"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
             android:textStyle="bold"
-            android:text="Çöz →"
+            android:text="Start Simulation →"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/dividerExam" />

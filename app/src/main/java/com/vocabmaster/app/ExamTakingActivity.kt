@@ -38,7 +38,11 @@ class ExamTakingActivity : AppCompatActivity() {
     private lateinit var resultAdapter: ExamResultAdapter
 
     private lateinit var examId: String
+    private var examTitleText: String = ""
     private var selectedButtonIndex: Int? = null
+    private val marginNotes = linkedMapOf<Int, String>()
+    private var tvInlineMarginNote: TextView? = null
+    private var tvEstimatedBandPill: TextView? = null
 
     private val viewModel: ExamTakingViewModel by lazy {
         ViewModelProvider(this, object : ViewModelProvider.Factory {
@@ -55,9 +59,13 @@ class ExamTakingActivity : AppCompatActivity() {
 
         examId = intent.getStringExtra(EXTRA_EXAM_ID) ?: run { finish(); return }
         val examTitle = intent.getStringExtra(EXTRA_EXAM_TITLE).orEmpty()
+        examTitleText = examTitle
         val durationMinutes = intent.getIntExtra(EXTRA_EXAM_DURATION_MINUTES, DEFAULT_DURATION_MINUTES)
 
         findViewById<TextView>(R.id.tvExamTitle).text = examTitle
+        tvInlineMarginNote = findViewById(R.id.tvInlineMarginNote)
+        tvEstimatedBandPill = findViewById(R.id.tvEstimatedBandPill)
+        findViewById<android.view.View>(R.id.btnMarginNotes)?.setOnClickListener { showMarginNoteDialog() }
         tvQuestionCounter = findViewById(R.id.tvQuestionCounter)
         progressBar = findViewById(R.id.progressBar)
         tvQuestionText = findViewById(R.id.tvQuestionText)
@@ -90,13 +98,24 @@ class ExamTakingActivity : AppCompatActivity() {
 
         findViewById<MaterialButton>(R.id.btnShareScore).setOnClickListener {
             val score = viewModel.finalScorePercent.value ?: 0
-            val shareText = getString(R.string.share_score_text, score)
+            val band = estimateBand(score)
+            val md = buildString {
+                appendLine("# Diagnostic Report: $examTitleText")
+                appendLine("- **Accuracy:** $score%")
+                appendLine("- **Estimated Band:** $band")
+                if (marginNotes.isNotEmpty()) {
+                    appendLine("\n## Candidate Margin Notes")
+                    marginNotes.forEach { (qIdx, note) ->
+                        appendLine("- **Q${qIdx + 1}:** $note")
+                    }
+                }
+            }
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, getString(R.string.share_app_title))
-                putExtra(Intent.EXTRA_TEXT, shareText)
+                putExtra(Intent.EXTRA_SUBJECT, "Exam Diagnostic: $examTitleText")
+                putExtra(Intent.EXTRA_TEXT, md)
             }
-            startActivity(Intent.createChooser(shareIntent, getString(R.string.exam_share_score)))
+            startActivity(Intent.createChooser(shareIntent, "Export Diagnostic (.md)"))
         }
 
         findViewById<MaterialButton>(R.id.btnFinish).setOnClickListener {
@@ -149,10 +168,50 @@ class ExamTakingActivity : AppCompatActivity() {
         btnNext.text = if (viewModel.isLastQuestion()) getString(R.string.exam_finish) else getString(R.string.exam_next)
 
         tvQuestionText.text = question.text
+        refreshInlineMarginNote()
         optionButtons.forEachIndexed { index, button ->
-            button.text = question.options.getOrNull(index).orEmpty()
+            val letter = ('A' + index)
+            button.text = "$letter. ${question.options.getOrNull(index).orEmpty()}"
             resetButtonStyle(button)
         }
+    }
+
+    private fun refreshInlineMarginNote() {
+        val idx = viewModel.currentIndex.value ?: 0
+        val note = marginNotes[idx]
+        if (note.isNullOrBlank()) {
+            tvInlineMarginNote?.visibility = android.view.View.GONE
+        } else {
+            tvInlineMarginNote?.text = "✎ Margin Note (Q${idx + 1}): $note"
+            tvInlineMarginNote?.visibility = android.view.View.VISIBLE
+        }
+    }
+
+    private fun showMarginNoteDialog() {
+        val idx = viewModel.currentIndex.value ?: 0
+        val input = android.widget.EditText(this).apply {
+            hint = "Add margin note or key term..."
+            setText(marginNotes[idx].orEmpty())
+        }
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("Margin Note · Q${idx + 1}")
+            .setView(input)
+            .setPositiveButton("Save") { _, _ ->
+                val text = input.text.toString().trim()
+                if (text.isEmpty()) marginNotes.remove(idx) else marginNotes[idx] = text
+                refreshInlineMarginNote()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun estimateBand(scorePercent: Int): String = when {
+        scorePercent >= 92 -> "Band 8.5"
+        scorePercent >= 84 -> "Band 8.0"
+        scorePercent >= 75 -> "Band 7.5"
+        scorePercent >= 65 -> "Band 7.0"
+        scorePercent >= 55 -> "Band 6.5"
+        else -> "Band 6.0"
     }
 
     private fun onOptionSelected(index: Int) {
@@ -198,6 +257,7 @@ class ExamTakingActivity : AppCompatActivity() {
         groupResult.translationY = 40f
         groupResult.animate().alpha(1f).translationY(0f).setDuration(400).setInterpolator(android.view.animation.DecelerateInterpolator()).start()
         tvScoreResult.text = getString(R.string.exam_score_format, scorePercent)
+        tvEstimatedBandPill?.text = estimateBand(scorePercent)
 
         // Only celebrate an actual pass; confetti on a 0-59% result reads as mocking rather
         // than congratulating.
