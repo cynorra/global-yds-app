@@ -75,6 +75,16 @@ public class VocabularyFragment extends Fragment {
         shimmerLayout.startShimmerAnimation();
         emptyStateRetry.setOnClickListener(v -> viewModel.loadWords());
 
+        View btnStartFlashcards = view.findViewById(R.id.btnStartFlashcards);
+        if (btnStartFlashcards != null) {
+            btnStartFlashcards.setOnClickListener(v -> {
+                android.content.Intent intent = new android.content.Intent(requireContext(), com.vocabmaster.app.FlashcardActivity.class);
+                intent.putExtra(com.vocabmaster.app.FlashcardActivity.EXTRA_EXAM_FILTER,
+                        com.vocabmaster.app.data.local.AppPreferences.getTargetExam(requireContext()));
+                startActivity(intent);
+            });
+        }
+
         com.google.android.material.chip.ChipGroup chipGroup = view.findViewById(R.id.chipGroupVocabFilter);
         if (chipGroup != null) {
             String savedTarget = com.vocabmaster.app.data.local.AppPreferences.getTargetExam(requireContext());

@@ -3198,5 +3198,181 @@
     "exampleSentence": "Genomic sequencing helps biologists differentiate between twin species.",
     "isLearned": false,
     "targetExam": "YDS"
+  },
+  {
+    "id": "word_ielts_ext_2",
+    "englishWord": "Ubiquitous",
+    "turkishMeaning": "Her yerde bulunan / Yaygın",
+    "exampleSentence": "Smartphones have become ubiquitous in modern university lecture halls.",
+    "isLearned": false,
+    "targetExam": "IELTS"
+  },
+  {
+    "id": "word_ielts_ext_3",
+    "englishWord": "Pragmatic",
+    "turkishMeaning": "Pragmatik / Gerçekçi",
+    "exampleSentence": "The ministry adopted a pragmatic strategy to phase out coal power.",
+    "isLearned": false,
+    "targetExam": "IELTS"
+  },
+  {
+    "id": "word_ielts_ext_5",
+    "englishWord": "Mitigate",
+    "turkishMeaning": "Hafifletmek / Azaltmak",
+    "exampleSentence": "Wetland restoration can mitigate seasonal river flooding.",
+    "isLearned": false,
+    "targetExam": "IELTS"
+  },
+  {
+    "id": "word_ielts_ext_6",
+    "englishWord": "Entrench",
+    "turkishMeaning": "Kökleştirmek / Yerleştirmek",
+    "exampleSentence": "Unequal school funding can entrench socioeconomic gaps.",
+    "isLearned": false,
+    "targetExam": "IELTS"
+  },
+  {
+    "id": "word_ielts_ext_7",
+    "englishWord": "Prescient",
+    "turkishMeaning": "Öngörülü",
+    "exampleSentence": "Her prescient warning about supply-chain bottlenecks proved accurate.",
+    "isLearned": false,
+    "targetExam": "IELTS"
+  },
+  {
+    "id": "word_ielts_ext_9",
+    "englishWord": "Scrupulous",
+    "turkishMeaning": "Titiz / Özenli",
+    "exampleSentence": "Scrupulous record-keeping is mandatory in clinical trials.",
+    "isLearned": false,
+    "targetExam": "IELTS"
+  },
+  {
+    "id": "word_toefl_ext_11",
+    "englishWord": "Confounding",
+    "turkishMeaning": "Karıştırıcı (değişken)",
+    "exampleSentence": "Researchers controlled for confounding factors such as age and diet.",
+    "isLearned": false,
+    "targetExam": "TOEFL"
+  },
+  {
+    "id": "word_toefl_ext_12",
+    "englishWord": "Underscore",
+    "turkishMeaning": "Vurgulamak / Altını çizmek",
+    "exampleSentence": "The glacial retreat underscores the pace of regional warming.",
+    "isLearned": false,
+    "targetExam": "TOEFL"
+  },
+  {
+    "id": "word_toefl_ext_13",
+    "englishWord": "Coveted",
+    "turkishMeaning": "Çok aranan / Rağbet gören",
+    "exampleSentence": "Saffron was among the most coveted commodities on ancient trade routes.",
+    "isLearned": false,
+    "targetExam": "TOEFL"
+  },
+  {
+    "id": "word_toefl_ext_15",
+    "englishWord": "Proliferate",
+    "turkishMeaning": "Hızla çoğalmak / Yayılmak",
+    "exampleSentence": "Microplastics have proliferated across every major ocean basin.",
+    "isLearned": false,
+    "targetExam": "TOEFL"
+  },
+  {
+    "id": "word_toefl_ext_18",
+    "englishWord": "Disseminate",
+    "turkishMeaning": "Yaymak / Dağıtmak",
+    "exampleSentence": "Public health agencies disseminate vaccination guidelines rapidly.",
+    "isLearned": false,
+    "targetExam": "TOEFL"
+  },
+  {
+    "id": "word_toefl_ext_19",
+    "englishWord": "Catalyze",
+    "turkishMeaning": "Hızlandırmak / Tetiklemek",
+    "exampleSentence": "Affordable battery storage catalyzed the adoption of solar energy.",
+    "isLearned": false,
+    "targetExam": "TOEFL"
+  },
+  {
+    "id": "word_toefl_ext_20",
+    "englishWord": "Extrapolate",
+    "turkishMeaning": "Çıkarım yapmak / Genellemek",
+    "exampleSentence": "Economists caution against extrapolating short-term trends indefinitely.",
+    "isLearned": false,
+    "targetExam": "TOEFL"
+  },
+  {
+    "id": "word_pte_ext_21",
+    "englishWord": "Prerequisite",
+    "turkishMeaning": "Ön koşul",
+    "exampleSentence": "Statistical literacy is a prerequisite for data-driven policy work.",
+    "isLearned": false,
+    "targetExam": "PTE"
+  },
+  {
+    "id": "word_pte_ext_22",
+    "englishWord": "Viable",
+    "turkishMeaning": "Uygulanabilir / Sürdürülebilir",
+    "exampleSentence": "Desalination is a viable water source for arid coastal cities.",
+    "isLearned": false,
+    "targetExam": "PTE"
+  },
+  {
+    "id": "word_pte_ext_23",
+    "englishWord": "Accordance",
+    "turkishMeaning": "Uyum / Uygunluk",
+    "exampleSentence": "All procedures were executed in strict accordance with aviation law.",
+    "isLearned": false,
+    "targetExam": "PTE"
+  },
+  {
+    "id": "word_pte_ext_24",
+    "englishWord": "Endorse",
+    "turkishMeaning": "Onaylamak / Desteklemek",
+    "exampleSentence": "Independent auditors endorsed the company's emissions disclosure.",
+    "isLearned": false,
+    "targetExam": "PTE"
+  },
+  {
+    "id": "word_pte_ext_25",
+    "englishWord": "Correlation",
+    "turkishMeaning": "Korelasyon / İlişki",
+    "exampleSentence": "The study identified a positive correlation between sleep and recall.",
+    "isLearned": false,
+    "targetExam": "PTE"
+  },
+  {
+    "id": "word_pte_ext_26",
+    "englishWord": "Deploy",
+    "turkishMeaning": "Devreye almak / Konuşlandırmak",
+    "exampleSentence": "Hospitals deployed automated triage tools during peak demand.",
+    "isLearned": false,
+    "targetExam": "PTE"
+  },
+  {
+    "id": "word_pte_ext_27",
+    "englishWord": "Pressing",
+    "turkishMeaning": "Acil / İvedilikli",
+    "exampleSentence": "Aging bridge infrastructure remains a pressing engineering concern.",
+    "isLearned": false,
+    "targetExam": "PTE"
+  },
+  {
+    "id": "word_pte_ext_28",
+    "englishWord": "Stringent",
+    "turkishMeaning": "Sıkı / Katı (kurallar)",
+    "exampleSentence": "Aviation regulators enforce stringent maintenance intervals.",
+    "isLearned": false,
+    "targetExam": "PTE"
+  },
+  {
+    "id": "word_pte_ext_29",
+    "englishWord": "Substantiate",
+    "turkishMeaning": "Kanıtlamak / Temellendirmek",
+    "exampleSentence": "Applicants must substantiate their claims with verified transcripts.",
+    "isLearned": false,
+    "targetExam": "PTE"
   }
 ]

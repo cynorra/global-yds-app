@@ -15,8 +15,8 @@ android {
         applicationId "com.cynorra.vocabmaster.app"
         minSdk 24
         targetSdk 36
-        versionCode 23
-        versionName "2.2.3"
+        versionCode 24
+        versionName "2.3.0"
         
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -98,32 +98,17 @@ dependencies {
     implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
     implementation 'com.google.android.play:review-ktx:2.0.2'
 
-    // Diğer Kütüphaneler (Tam liste)
+    // Networking, Serialization, Charts, Dialogs & Animations (trimmed 15 unused legacy libs)
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
     implementation 'com.google.code.gson:gson:2.10.1'
-    implementation 'com.airbnb.android:lottie:6.3.0'
-    implementation 'com.mikepenz:materialdrawer:9.0.1'
     implementation 'com.github.AppIntro:AppIntro:6.3.1'
-    implementation 'com.mikepenz:iconics-core:5.3.4'
-    implementation 'com.mikepenz:google-material-typeface:4.0.0.2-kotlin@aar'
     implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
     implementation 'de.hdodenhof:circleimageview:3.1.0'
-    implementation 'com.makeramen:roundedimageview:2.3.0'
     implementation 'com.afollestad.material-dialogs:core:3.3.0'
     implementation 'com.github.Shashank02051997:FancyToast-Android:0.1.8'
-    implementation 'com.github.faruktoptas:FancyShowCaseView:1.0.0'
-    implementation 'com.github.ashik94vc:ElegantNumberButton:1.0.3'
-    implementation 'com.github.leandroBorgesFerreira:LoadingButtonAndroid:1.12.1'
-    implementation 'com.akexorcist:round-corner-progress-bar:2.2.1'
-    implementation 'com.github.takusemba:multisnaprecyclerview:2.0.1'
-    implementation 'io.github.chaosleung:pinview:1.4.4'
-    implementation 'com.hbb20:ccp:2.7.3'
-    implementation 'com.github.prolificinteractive:material-calendarview:2.0.1'
     implementation 'com.github.jinatonic.confetti:confetti:1.1.2'
     implementation 'jp.wasabeef:recyclerview-animators:4.0.2'
-    implementation 'com.github.Chrisvin:LiquidSwipe:1.3'
-    implementation 'com.getkeepsafe.taptargetview:taptargetview:1.13.3'
 
     // Unit tests
     testImplementation 'junit:junit:4.13.2'
