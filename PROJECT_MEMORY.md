@@ -1,8 +1,8 @@
 # Proje Hafızası (Project Memory & Architecture Ledger)
 ## Global English Exam Hub (IELTS TOEIC TOEFL English Prep)
 
-* **Son Güncelleme:** 31 Ekim 2026
-* **Güncel Sürüm:** `v2.0.7` (`versionCode 11`, `versionName "2.0.7"`)
+* **Son Güncelleme:** 1 Aralık 2026
+* **Güncel Sürüm:** `v2.4.4` (`versionCode 29`, `versionName "2.4.4"`)
 * **Paket Kimliği (Application ID):** `com.cynorra.vocabmaster.app`
 * **GitHub Deposu:** [https://github.com/cynorra/global-yds-app](https://github.com/cynorra/global-yds-app) (Public)
 * **SDK Seviyeleri:** `minSdk 24`, `targetSdk 36`, `compileSdk 36`, `buildToolsVersion 36.0.0`, `Java 17`
@@ -41,7 +41,8 @@ Google Cloud Console ve Firebase Console üzerinde uygulanan güvenlik kısıtla
   * API anahtarı Google Cloud Console üzerinde **Android apps** (yukarıdaki SHA-1 ve paket adı) ile kısıtlandı.
   * API yetkileri yalnızca Firebase servislerine (Cloud Firestore, Firebase Auth, Remote Config) sınırlandırıldı.
   * `.gitignore` dosyasına `*.jks`, `*.keystore`, `*.key`, `*.p12`, `*.pem`, `*.pfx`, `.env*` eklendi.
-  * `tools/add_words.ps1` içindeki sabit API key kaldırıldı, `$env:FIREBASE_API_KEY` veya yerel JSON'dan dinamik okunuyor.
+  * `tools/add_words.ps1` artık proje sahibinin `gcloud` girişini kullanıyor (`-Exam` zorunlu); API anahtarı veya uygulama hesabı şifresi istemiyor.
+  * **Firestore kuralları (yayında, 30 Kasım 2026):** sınavlar, `word_bank`, `grammar_topics`, `reading_passages` uygulamadan yazılamaz. Çeviri önbellekleri (`words`, `grammar_explanations`, `exam_titles`) yalnızca beklenen biçimde yeni kayıt kabul eder. Yayın: `firebase deploy --only firestore:rules --project global-yds-app`
 
 ---
 
@@ -78,6 +79,7 @@ Uygulama baştan uca 10 sınavı destekler:
   1. `app-release.aab` (Google Play Store için imzalı Android App Bundle)
   2. `app-release.apk` (Doğrudan cihazlara kurulabilir imzalı APK)
 * **Otomatik GitHub Release:** Tag bazında otomatik release oluşturulur ve her iki dosya eklenir.
+* **Not:** `release-aab.yml` yalnızca etiket veya elle tetikleme ile çalışır; `main` push'u derleme yapmaz.
 * **İmzalama Değişkenleri (GitHub Secrets):**
   * `RELEASE_KEYSTORE_BASE64`
   * `RELEASE_KEYSTORE_PASSWORD`
@@ -96,3 +98,35 @@ Uygulama baştan uca 10 sınavı destekler:
    * Herhangi bir XML layout dosyasına `tools:text` eklendiğinde en üst kapsayıcıya mutlaka `xmlns:tools="http://schemas.android.com/tools"` eklenmelidir.
 4. **Veri Modeli Varsayılan Değerleri:**
    * `Word.kt` içinde `turkishMeaning: String = ""` varsayılan değer verilerek birim testlerde ve tohum verilerde esneklik sağlandı.
+
+---
+
+## 6. Günlük İçerik Otomasyonu
+
+* **İş akışı:** `.github/workflows/daily-content.yml` — her gün 00:07 UTC (yedek 06:37 UTC), elle de tetiklenebilir.
+* **Ne yapar:** `tools/daily_content/word_queue.txt` listesinden 3 kelime ekler (`word_bank` + `words/tr/items`) ve günün sınavını (10 soru) oluşturur. Aynı gün tekrar çalışırsa bir şey eklemez.
+* **Kimlik:** Anahtarsız (Workload Identity Federation), `daily-content@global-yds-app.iam.gserviceaccount.com`, yalnızca bu deponun `main` dalı.
+* **Kelime ekleme:** Listeye `SINAV|Kelime|Türkçe anlam|Örnek cümle` satırı ekleyip push et. 15 kelimenin altına düşünce iş bilerek hata verir (30 Kasım 2026: 147 kelime kaldı).
+* **Kontrol:** `python tools/daily_content/publish.py --check`
+* **Durum:** Elle çalıştırmalar başarılı (`word_bank` 50 → 53). İlk zamanlanmış çalışma henüz doğrulanmadı.
+
+## 7. Reklam Birimleri (AdMob, uygulama `ca-app-pub-4674211063760769~7607691537`)
+
+| Yer | Birim (`ca-app-pub-4674211063760769/…`) |
+| --- | --- |
+| Keşfet (banner) | `8537283689` |
+| Kelimeler (banner) | `9819730713` |
+| Sınavlar (banner) | `4302525200` |
+| Liderler (banner) | `7193567372` |
+| Profil (banner) | `9032107702` |
+| Sınav sonrası (geçiş) | `8929560181` |
+
+* Eski ortak banner `7667547079` artık kullanılmıyor.
+* Banner alt menüden 12 dp boşluk ve ayırıcı çizgiyle ayrılır (yanlışlıkla tıklama riski). Testte reklamlara tıklanmaz.
+
+## 8. Açık İşler (1 Aralık 2026)
+
+* v2.4.4 cihazda denenmedi ve Play'e yüklenmedi.
+* İlk zamanlanmış günlük iş çalışması kontrol edilecek.
+* `word_queue.txt` içindeki kelime ve anlamlar gözden geçirilecek.
+* Liderlik tablosunda artık yalnızca gerçek kullanıcılar var; skor yoksa boş durum yazısı gösterilir.
