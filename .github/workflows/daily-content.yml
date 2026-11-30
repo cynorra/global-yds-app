@@ -1,0 +1,37 @@
+name: Daily words and exam
+
+on:
+  schedule:
+    - cron: "7 0 * * *" # 00:07 UTC (03:07 Istanbul); GitHub may start it later
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write # keyless sign-in to Google Cloud, no stored secret
+
+concurrency:
+  group: daily-content
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate the word queue
+        run: python3 tools/daily_content/publish.py --check
+
+      - name: Sign in to Google Cloud
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/129460323433/locations/global/workloadIdentityPools/github/providers/global-yds-app
+          service_account: daily-content@global-yds-app.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/datastore
+
+      - name: Publish words and today's exam
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 tools/daily_content/publish.py

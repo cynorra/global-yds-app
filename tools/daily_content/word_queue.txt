@@ -1,0 +1,152 @@
+# Curated words for the daily job. One per line: EXAM|Word|Turkish meaning|Example sentence
+# The job adds a few per day, rotating between exams. Append new lines at any time.
+IELTS|Alleviation|Hafifletme / Azaltma|The alleviation of poverty remains a priority for many governments.
+IELTS|Biodiversity|Biyoçeşitlilik|Deforestation poses a serious threat to biodiversity.
+IELTS|Congestion|Trafik sıkışıklığı / Tıkanıklık|The new tram line has noticeably reduced congestion in the city centre.
+IELTS|Detrimentally|Zararlı biçimde|Lack of sleep can detrimentally affect academic performance.
+IELTS|Emission|Salım / Emisyon|The country pledged to cut carbon emissions by half.
+IELTS|Infrastructure|Altyapı|Rural areas often lack basic infrastructure such as paved roads.
+IELTS|Livelihood|Geçim kaynağı|Fishing is the main livelihood of the coastal community.
+IELTS|Obesity|Obezite|Childhood obesity has risen sharply over the past two decades.
+IELTS|Prevalent|Yaygın|Remote work has become prevalent in the technology industry.
+IELTS|Renewable|Yenilenebilir|Solar and wind are the fastest-growing renewable sources of energy.
+IELTS|Sedentary|Hareketsiz / Oturarak geçen|A sedentary lifestyle increases the risk of heart disease.
+IELTS|Subsidy|Devlet desteği / Sübvansiyon|Farmers receive a subsidy to keep food prices low.
+IELTS|Urbanisation|Kentleşme|Rapid urbanisation has put pressure on housing supplies.
+IELTS|Welfare|Refah / Sosyal yardım|The reform was designed to improve the welfare of elderly citizens.
+IELTS|Pedestrian|Yaya|The old market street is now open only to pedestrians.
+TOEFL|Adaptation|Uyum / Adaptasyon|The thick fur of the arctic fox is an adaptation to extreme cold.
+TOEFL|Photosynthesis|Fotosentez|Plants produce oxygen as a by-product of photosynthesis.
+TOEFL|Sediment|Tortu / Çökelti|Layers of sediment reveal how the river changed over thousands of years.
+TOEFL|Migration|Göç|The annual migration of caribou covers hundreds of kilometres.
+TOEFL|Excavation|Kazı|The excavation uncovered pottery from an early farming village.
+TOEFL|Glacier|Buzul|The glacier has retreated more than a kilometre since 1950.
+TOEFL|Organism|Canlı / Organizma|A single drop of pond water may contain thousands of organisms.
+TOEFL|Metabolism|Metabolizma|Small mammals usually have a faster metabolism than large ones.
+TOEFL|Erupt|Patlamak / Püskürmek|The volcano may erupt again without much warning.
+TOEFL|Colonize|Yerleşmek / Kolonileştirmek|Lichens are often the first life forms to colonize bare rock.
+TOEFL|Pollinate|Tozlaştırmak|Bees pollinate many of the crops that people depend on.
+TOEFL|Artifact|Tarihi eser / Yapıt|Each artifact was photographed before being moved to the museum.
+TOEFL|Orbit|Yörünge|The satellite remains in orbit about 500 kilometres above Earth.
+TOEFL|Dormancy|Uyku hali / Durgunluk|Seeds can survive years of dormancy until conditions improve.
+TOEFL|Predator|Yırtıcı hayvan|Camouflage helps the insect avoid its main predator.
+TOEIC|Reimbursable|Masrafı geri ödenebilir|Travel costs are reimbursable if you keep the receipts.
+TOEIC|Applicant|Başvuran / Aday|Each applicant must submit two references.
+TOEIC|Attendee|Katılımcı|Every attendee will receive a copy of the presentation.
+TOEIC|Warranty|Garanti|The printer comes with a two-year warranty.
+TOEIC|Shipment|Sevkiyat / Gönderi|The shipment is expected to arrive on Friday.
+TOEIC|Refund|Para iadesi|Customers may request a refund within thirty days.
+TOEIC|Itinerary|Seyahat programı|Your itinerary includes a two-hour stop in Singapore.
+TOEIC|Payroll|Maaş bordrosu|The payroll department processes salaries on the 25th.
+TOEIC|Supervisor|Amir / Yönetici|Ask your supervisor to approve the overtime request.
+TOEIC|Inventory|Stok / Envanter|The store closes early once a year to count its inventory.
+TOEIC|Renovation|Yenileme / Tadilat|The lobby is closed for renovation until June.
+TOEIC|Subscription|Abonelik|Your subscription will renew automatically next month.
+TOEIC|Venue|Etkinlik mekânı|We need a larger venue for this year's conference.
+TOEIC|Quotation|Fiyat teklifi|Could you send us a quotation for fifty chairs?
+TOEIC|Commute|İşe gidip gelmek|Many employees commute by train.
+CAMBRIDGE|Overlook|Gözden kaçırmak|It is easy to overlook small mistakes in your own writing.
+CAMBRIDGE|Bargain|Kelepir / Pazarlık etmek|At that price, the bicycle was a real bargain.
+CAMBRIDGE|Cautious|Temkinli / İhtiyatlı|She is cautious about sharing personal details online.
+CAMBRIDGE|Eager|İstekli / Hevesli|The students were eager to start the experiment.
+CAMBRIDGE|Hesitate|Tereddüt etmek|Do not hesitate to ask if you have any questions.
+CAMBRIDGE|Outcome|Sonuç|Nobody could predict the outcome of the match.
+CAMBRIDGE|Resemble|Benzemek|The two brothers resemble each other closely.
+CAMBRIDGE|Thorough|Titiz / Kapsamlı|The mechanic gave the car a thorough check.
+CAMBRIDGE|Upbringing|Yetiştirilme tarzı|He had a strict upbringing in a small village.
+CAMBRIDGE|Wander|Dolaşmak / Gezinmek|We spent the afternoon wandering around the old town.
+CAMBRIDGE|Blame|Suçlamak|You cannot blame the weather for every delay.
+CAMBRIDGE|Genuinely|Gerçekten / İçtenlikle|I was genuinely surprised by the result.
+CAMBRIDGE|Overwhelmed|Bunalmış / Altında ezilmiş|New employees often feel overwhelmed in their first week.
+CAMBRIDGE|Persuade|İkna etmek|She managed to persuade her parents to let her travel.
+CAMBRIDGE|Tackle|Üstesinden gelmeye çalışmak|The council has a plan to tackle litter in the parks.
+SAT|Corollary|Doğal sonuç|Higher prices were an inevitable corollary of the shortage.
+SAT|Disparity|Eşitsizlik / Fark|The study highlights the disparity in income between regions.
+SAT|Empathy|Empati|The novel encourages readers to feel empathy for its narrator.
+SAT|Fallacy|Yanılgı / Mantık hatası|The author exposes the fallacy at the heart of the argument.
+SAT|Inference|Çıkarım|The reader can draw an inference from the character's silence.
+SAT|Nuance|İnce ayrım / Nüans|A good translation preserves every nuance of the original.
+SAT|Paradox|Paradoks / Çelişki|It is a paradox that more choice can make people less satisfied.
+SAT|Rhetoric|Hitabet / Söylem|The candidate's rhetoric was stirring but vague.
+SAT|Skeptical|Şüpheci|Many scientists remained skeptical of the early results.
+SAT|Tentative|Geçici / Kesin olmayan|The team reached a tentative conclusion pending further data.
+SAT|Undermining|Zayıflatan / Baltalayan|Repeated delays are undermining public confidence.
+SAT|Vindicate|Haklı çıkarmak|Later discoveries would vindicate her theory.
+SAT|Reverence|Derin saygı|The villagers speak of the old teacher with reverence.
+SAT|Prudent|Sağduyulu / İhtiyatlı|It would be prudent to save part of your income.
+SAT|Objectivity|Nesnellik|Journalists are expected to maintain objectivity.
+GRE|Laconic|Az ve öz konuşan|His laconic reply left everyone wanting more detail.
+GRE|Obdurate|İnatçı / Katı yürekli|The committee remained obdurate despite the appeals.
+GRE|Perfunctory|Baştan savma|She gave the report only a perfunctory glance.
+GRE|Quixotic|Hayalperest / Gerçekçi olmayan|His quixotic plan ignored every practical difficulty.
+GRE|Recondite|Anlaşılması güç / Derin|The lecture dealt with a recondite branch of mathematics.
+GRE|Sanguine|İyimser|Investors are not sanguine about a quick recovery.
+GRE|Truculent|Kavgacı / Saldırgan|The truculent customer refused to listen to any explanation.
+GRE|Venerate|Büyük saygı göstermek|Many cultures venerate their ancestors.
+GRE|Mendacious|Yalancı / Asılsız|The newspaper published a mendacious account of the event.
+GRE|Munificent|Çok cömert|A munificent donation paid for the new library.
+GRE|Pellucid|Berrak / Çok açık|Her pellucid prose makes difficult ideas easy to follow.
+GRE|Inimical|Zararlı / Düşmanca|Excessive regulation can be inimical to innovation.
+GRE|Phlegmatic|Soğukkanlı / Sakin|The phlegmatic pilot showed no sign of alarm.
+GRE|Probity|Dürüstlük|The judge was respected for her probity.
+GRE|Sycophant|Dalkavuk|The director surrounded himself with sycophants.
+PTE|Curriculum|Müfredat|Coding has been added to the primary school curriculum.
+PTE|Lecture|Ders / Konferans|The lecture will be recorded for absent students.
+PTE|Assignment|Ödev / Görev|The assignment is due at the end of the week.
+PTE|Faculty|Fakülte / Öğretim kadrosu|The faculty approved the new research centre.
+PTE|Tuition|Öğrenim ücreti|Tuition fees have increased again this year.
+PTE|Scholarship|Burs|She won a scholarship to study marine biology.
+PTE|Dissertation|Tez|He is writing his dissertation on renewable energy policy.
+PTE|Plagiarism|İntihal|The university takes plagiarism very seriously.
+PTE|Seminar|Seminer|Students present their findings at a weekly seminar.
+PTE|Enrolment|Kayıt|Enrolment closes on the first of September.
+PTE|Prospectus|Tanıtım broşürü|The prospectus lists every course offered next year.
+PTE|Undergraduate|Lisans öğrencisi|Every undergraduate has access to the library at night.
+PTE|Citation|Kaynak gösterme / Atıf|Each citation must follow the required style.
+PTE|Laboratory|Laboratuvar|Safety goggles must be worn in the laboratory.
+PTE|Semester|Yarıyıl|The module is only taught in the second semester.
+DET|Borrow|Ödünç almak|May I borrow your charger for an hour?
+DET|Crowded|Kalabalık|The bus was so crowded that we had to stand.
+DET|Delicious|Lezzetli|The soup your father made was delicious.
+DET|Journey|Yolculuk|The journey to the coast takes about three hours.
+DET|Neighbour|Komşu|Our neighbour waters the plants while we are away.
+DET|Appointment|Randevu|I have a dentist appointment on Monday morning.
+DET|Umbrella|Şemsiye|Take an umbrella because it looks like rain.
+DET|Recipe|Yemek tarifi|This recipe needs only five ingredients.
+DET|Luggage|Bagaj|Please keep your luggage with you at all times.
+DET|Blanket|Battaniye|She wrapped herself in a warm blanket.
+DET|Polite|Kibar|It is polite to thank the host before leaving.
+DET|Reschedule|Yeniden planlamak|Can we reschedule our call for Thursday?
+DET|Habit|Alışkanlık|Reading before bed is a good habit.
+DET|Receipt|Fiş / Makbuz|Keep the receipt in case you need to return the shoes.
+DET|Rural|Kırsal|They moved to a rural area to enjoy the quiet.
+EIKEN|Volunteer|Gönüllü|She works as a volunteer at the animal shelter.
+EIKEN|Festival|Festival / Şenlik|The summer festival attracts visitors from all over the region.
+EIKEN|Recycle|Geri dönüştürmek|We recycle paper, glass and plastic at school.
+EIKEN|Tradition|Gelenek|It is a family tradition to eat together on New Year's Day.
+EIKEN|Disaster|Felaket|The town practises what to do in case of a disaster.
+EIKEN|Foreign|Yabancı|Learning a foreign language takes patience.
+EIKEN|Invent|İcat etmek|Who was the first to invent the printing press?
+EIKEN|Protect|Korumak|These laws protect endangered animals.
+EIKEN|Experience|Deneyim|Living abroad was a valuable experience for him.
+EIKEN|Population|Nüfus|The population of the island is slowly falling.
+EIKEN|Improvement|Gelişme / İyileşme|Her teacher noticed a great improvement in her speaking.
+EIKEN|Convenient|Kullanışlı / Uygun|The shop near the station is very convenient.
+EIKEN|Government|Hükûmet|The government announced new rules for schools.
+EIKEN|Medicine|İlaç / Tıp|Take this medicine twice a day after meals.
+EIKEN|Exchange|Değişim / Takas|He joined a student exchange programme in Canada.
+YDS|Ameliorate|İyileştirmek|The measures were introduced to ameliorate living conditions.
+YDS|Notwithstanding|-e rağmen|Notwithstanding the criticism, the project went ahead.
+YDS|Predominantly|Ağırlıklı olarak|The region is predominantly agricultural.
+YDS|Exacerbate|Daha da kötüleştirmek|Drought is likely to exacerbate food shortages.
+YDS|Attributable|-e bağlanabilen|Much of the rise is attributable to higher energy costs.
+YDS|Conventional|Geleneksel / Alışılmış|The new method is cheaper than the conventional one.
+YDS|Susceptible|Yatkın / Açık|Young trees are particularly susceptible to frost damage.
+YDS|Unprecedented|Benzeri görülmemiş|The city experienced an unprecedented heatwave.
+YDS|Inevitable|Kaçınılmaz|Some job losses seemed inevitable.
+YDS|Preliminary|Ön / Hazırlık niteliğinde|Preliminary results suggest the treatment is effective.
+YDS|Resilience|Dayanıklılık / Toparlanma gücü|The community showed remarkable resilience after the flood.
+YDS|Conversely|Öte yandan / Tersine|Exports rose; conversely, imports fell sharply.
+YDS|Comparatively|Nispeten|Housing here is comparatively cheap.
+YDS|Phenomenon|Olgu / Fenomen|Scientists are still studying this natural phenomenon.
+YDS|Sustainability|Sürdürülebilirlik|The company publishes an annual report on sustainability.
