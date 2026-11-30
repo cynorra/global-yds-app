@@ -189,4 +189,5 @@
     <!-- Offline hint -->
     <string name="network_offline_exam_hint">No internet connection. You can continue practicing your saved words from the Words tab.</string>
 
+    <string name="leaderboard_empty">No scores yet. Finish an exam to appear here.</string>
 </resources>

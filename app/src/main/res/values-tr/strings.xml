@@ -187,4 +187,5 @@
     <!-- Offline hint -->
     <string name="network_offline_exam_hint">İnternet bağlantısı kurulamadı. Kelimeler sekmesinden kayıtlı kelimelerinizi çevrimdışı çalışmaya devam edebilirsiniz.</string>
 
+    <string name="leaderboard_empty">Henüz skor yok. Burada görünmek için bir sınav tamamla.</string>
 </resources>

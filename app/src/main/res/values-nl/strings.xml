@@ -147,4 +147,5 @@
     <string name="achievement_streak_7_title">In Vuur</string>
     <string name="achievement_streak_7_desc">Bereik een reeks van 7 dagen</string>
 
+    <string name="leaderboard_empty">Nog geen scores. Rond een examen af om hier te verschijnen.</string>
 </resources>

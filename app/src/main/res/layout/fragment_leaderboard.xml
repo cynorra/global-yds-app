@@ -63,6 +63,21 @@
         app:layout_constraintTop_toBottomOf="@id/headerContainer"
         app:layout_constraintBottom_toBottomOf="parent" />
 
+    <!-- Shown when no real user has a score yet -->
+    <TextView
+        android:id="@+id/tvLeaderboardEmpty"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:padding="32dp"
+        android:gravity="center"
+        android:text="@string/leaderboard_empty"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@id/rvLeaderboard"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <!-- Loading Indicator -->
     <ProgressBar
         android:id="@+id/progressBar"

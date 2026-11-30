@@ -41,6 +41,8 @@ class LeaderboardFragment : Fragment() {
 
         viewModel.users.observe(viewLifecycleOwner) { users ->
             adapter.submitList(users)
+            view.findViewById<View>(R.id.tvLeaderboardEmpty).visibility =
+                if (users.isEmpty()) View.VISIBLE else View.GONE
             // Restore animation layout for newly added items
             rvLeaderboard.scheduleLayoutAnimation()
         }

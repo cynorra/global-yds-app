@@ -147,4 +147,5 @@
     <string name="achievement_streak_7_title">En Racha</string>
     <string name="achievement_streak_7_desc">Alcanza una racha de 7 días</string>
 
+    <string name="leaderboard_empty">Aún no hay puntuaciones. Completa un examen para aparecer aquí.</string>
 </resources>

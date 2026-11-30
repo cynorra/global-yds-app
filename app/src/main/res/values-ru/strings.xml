@@ -147,4 +147,5 @@
     <string name="achievement_streak_7_title">В Ударе</string>
     <string name="achievement_streak_7_desc">Достигните серии из 7 дней</string>
 
+    <string name="leaderboard_empty">Пока нет результатов. Пройдите экзамен, чтобы появиться здесь.</string>
 </resources>
