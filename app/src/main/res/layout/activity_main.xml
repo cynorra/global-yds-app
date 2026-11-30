@@ -13,12 +13,26 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Holds one banner per tab; the height is reserved so content does not jump. -->
+    <!-- Holds one banner per tab; the height is reserved so content does not jump.
+         The dividers and margins keep the ad apart from the content and the bottom navigation,
+         to avoid accidental clicks. -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginBottom="4dp"
+        android:background="@color/dividerColor" />
+
     <FrameLayout
         android:id="@+id/adContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="50dp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:background="@color/dividerColor" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"

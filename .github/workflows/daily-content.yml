@@ -3,11 +3,14 @@ name: Daily words and exam
 on:
   schedule:
     - cron: "7 0 * * *" # 00:07 UTC (03:07 Istanbul); GitHub may start it later
+    # Backup in case GitHub drops the first one. A second run the same day adds nothing.
+    - cron: "37 6 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: read
   id-token: write # keyless sign-in to Google Cloud, no stored secret
+  actions: write # only for the keep-alive step
 
 concurrency:
   group: daily-content
@@ -35,3 +38,11 @@ jobs:
         env:
           ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: python3 tools/daily_content/publish.py
+
+      # GitHub disables schedules after 60 days without repository activity.
+      # Re-enabling the workflow on each run is meant to prevent that.
+      - name: Keep the schedule alive
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/daily-content.yml/enable"
