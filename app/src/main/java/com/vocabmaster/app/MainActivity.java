@@ -16,6 +16,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.ump.ConsentInformation;
@@ -24,7 +25,10 @@ import com.google.android.ump.UserMessagingPlatform;
 import com.vocabmaster.app.data.remote.RemoteConfigManager;
 
 import android.util.Log;
+import android.util.SparseArray;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.FrameLayout;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -37,7 +41,10 @@ public class MainActivity extends AppCompatActivity {
     private static final boolean GDPR_CONSENT_ENABLED = true;
 
     private BottomNavigationView bottomNav;
-    private AdView adView;
+    private FrameLayout adContainer;
+    // One banner per bottom-nav tab, created the first time the tab is shown and then reused.
+    private final SparseArray<AdView> banners = new SparseArray<>();
+    private boolean adsReady = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
 
         bottomNav = findViewById(R.id.bottomNav);
 
-        adView = findViewById(R.id.adView);
+        adContainer = findViewById(R.id.adContainer);
 
         RemoteConfigManager.INSTANCE.initialize();
         initializeAds();
@@ -66,6 +73,7 @@ public class MainActivity extends AppCompatActivity {
 
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
+            showBanner(id);
             if (id == R.id.nav_home) {
                 loadFragment(new HomeFragment());
                 return true;
@@ -88,8 +96,8 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onPause() {
-        if (adView != null) {
-            adView.pause();
+        for (int i = 0; i < banners.size(); i++) {
+            banners.valueAt(i).pause();
         }
         super.onPause();
     }
@@ -97,21 +105,21 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (adView != null) {
-            adView.resume();
-        }
+        // Also covers a restored activity, where the tab listener is not called.
+        showBanner(bottomNav.getSelectedItemId());
     }
 
     @Override
     protected void onDestroy() {
-        if (adView != null) {
-            adView.destroy();
+        for (int i = 0; i < banners.size(); i++) {
+            banners.valueAt(i).destroy();
         }
+        banners.clear();
         super.onDestroy();
     }
 
     /**
-     * When GDPR_CONSENT_ENABLED is false, initializes ads and loads the banner immediately,
+     * When GDPR_CONSENT_ENABLED is false, initializes ads and enables banners immediately,
      * no consent form. When true (default), defers ad init until Google's UMP SDK has resolved
      * consent (shows an EEA/UK consent form only where legally required); falls back to
      * initializing ads anyway if the consent info request itself fails (e.g. offline), same as
@@ -120,7 +128,7 @@ public class MainActivity extends AppCompatActivity {
     private void initializeAds() {
         if (!GDPR_CONSENT_ENABLED) {
             MobileAds.initialize(this, initializationStatus -> {});
-            loadBannerAd();
+            onAdsReady();
             return;
         }
 
@@ -133,25 +141,62 @@ public class MainActivity extends AppCompatActivity {
                 () -> UserMessagingPlatform.loadAndShowConsentFormIfRequired(this, formError -> {
                     if (consentInformation.canRequestAds()) {
                         MobileAds.initialize(this, initializationStatus -> {});
-                        loadBannerAd();
+                        onAdsReady();
                     }
                 }),
                 requestConsentError -> {
                     MobileAds.initialize(this, initializationStatus -> {});
-                    loadBannerAd();
+                    onAdsReady();
                 }
         );
     }
 
-    private void loadBannerAd() {
-        adView.setAdListener(new AdListener() {
-            @Override
-            public void onAdFailedToLoad(LoadAdError adError) {
-                Log.w("MainActivity", "Real banner ad failed to load: " + adError.getMessage());
+    private void onAdsReady() {
+        adsReady = true;
+        showBanner(bottomNav.getSelectedItemId());
+    }
+
+    private static String bannerUnitFor(int tabId) {
+        if (tabId == R.id.nav_vocabulary) return "ca-app-pub-4674211063760769/9819730713";
+        if (tabId == R.id.nav_exam) return "ca-app-pub-4674211063760769/4302525200";
+        if (tabId == R.id.nav_leaderboard) return "ca-app-pub-4674211063760769/7193567372";
+        if (tabId == R.id.nav_profile) return "ca-app-pub-4674211063760769/9032107702";
+        return "ca-app-pub-4674211063760769/8537283689"; // Discover (home)
+    }
+
+    /** Shows the banner that belongs to the given tab and pauses the others. */
+    private void showBanner(int tabId) {
+        if (!adsReady || tabId == 0 || isFinishing() || isDestroyed()) return;
+
+        AdView current = banners.get(tabId);
+        if (current == null) {
+            current = new AdView(this);
+            current.setAdSize(AdSize.BANNER);
+            current.setAdUnitId(bannerUnitFor(tabId));
+            current.setAdListener(new AdListener() {
+                @Override
+                public void onAdFailedToLoad(LoadAdError adError) {
+                    Log.w("MainActivity", "Banner ad failed to load: " + adError.getMessage());
+                }
+            });
+            adContainer.addView(current, new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                    Gravity.CENTER_HORIZONTAL));
+            banners.put(tabId, current);
+            current.loadAd(new AdRequest.Builder().build());
+        }
+
+        for (int i = 0; i < banners.size(); i++) {
+            AdView banner = banners.valueAt(i);
+            if (banner == current) {
+                banner.setVisibility(View.VISIBLE);
+                banner.resume();
+            } else {
+                banner.setVisibility(View.GONE);
+                banner.pause();
             }
-        });
-        AdRequest adRequest = new AdRequest.Builder().build();
-        adView.loadAd(adRequest);
+        }
     }
 
     private void loadFragment(Fragment fragment) {
