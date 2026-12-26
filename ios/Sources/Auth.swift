@@ -1,3 +1,5 @@
+import AuthenticationServices
+import CryptoKit
 import FirebaseAuth
 import FirebaseCore
 import GoogleSignIn
@@ -46,6 +48,8 @@ struct LoginView: View {
     @State private var registering = false
     @State private var busy = false
     @State private var message: String?
+    @State private var nonce = ""
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         ScrollView {
@@ -80,6 +84,10 @@ struct LoginView: View {
                 }
                 .font(.footnote)
                 Divider()
+                SignInWithAppleButton(.signIn, onRequest: appleRequest, onCompletion: apple)
+                    .signInWithAppleButtonStyle(scheme == .dark ? .white : .black)
+                    .frame(height: 50)
+                    .disabled(busy)
                 Button(action: google) {
                     Label(L("login_google_button"), systemImage: "g.circle.fill").bold().frame(maxWidth: .infinity)
                 }
@@ -105,6 +113,28 @@ struct LoginView: View {
                 _ = try await Auth.auth().createUser(withEmail: mail, password: password)
             } else {
                 _ = try await Auth.auth().signIn(withEmail: mail, password: password)
+            }
+        }
+    }
+
+    private func appleRequest(_ request: ASAuthorizationAppleIDRequest) {
+        message = nil
+        // Firebase checks the hashed nonce in Apple's token against this value.
+        nonce = UUID().uuidString + UUID().uuidString
+        request.requestedScopes = [.fullName, .email]
+        request.nonce = SHA256.hash(data: Data(nonce.utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+
+    private func apple(_ result: Result<ASAuthorization, Error>) {
+        switch result {
+        case .success(let authorization):
+            guard let apple = authorization.credential as? ASAuthorizationAppleIDCredential,
+                  let data = apple.identityToken, let token = String(data: data, encoding: .utf8) else { return }
+            let credential = OAuthProvider.appleCredential(withIDToken: token, rawNonce: nonce, fullName: apple.fullName)
+            run { _ = try await Auth.auth().signIn(with: credential) }
+        case .failure(let error):
+            if (error as NSError).code != ASAuthorizationError.canceled.rawValue {
+                message = error.localizedDescription
             }
         }
     }
