@@ -10,7 +10,6 @@ LANGS = {"en": "values", "de": "values-de", "es": "values-es", "fr": "values-fr"
          "nl": "values-nl", "pl": "values-pl", "pt": "values-pt", "ru": "values-ru", "tr": "values-tr"}
 # Screens that only exist as literals on Android.
 EXTRA = {
-    "app_name": ("IELTS TOEFL TOEIC Vocabulary", "IELTS TOEFL TOEIC Vocabulary"),
     "trademark_notice": ("IELTS, TOEFL, TOEIC, PTE and other exam names are trademarks of their owners. This app is an independent study aid, not affiliated with or endorsed by them.",
                          "IELTS, TOEFL, TOEIC, PTE ve diğer sınav adları sahiplerinin ticari markalarıdır. Bu uygulama bağımsız bir çalışma aracıdır; onlarla bağlantılı veya onlarca onaylanmış değildir."),
     "flash_title": ("Flashcards", "Kelime Kartları"),
@@ -44,7 +43,6 @@ def android_strings(folder):
     return out
 
 def ios_value(text):
-    text = text.replace("IELTS TOEIC TOEFL English Prep", "IELTS TOEFL TOEIC Vocabulary")
     # The Android share text ends with its Play Store link.
     text = re.sub(r"\s*https://play\.google\.com\S*", "", text).strip()
     if len(text) > 1 and text[0] == text[-1] == '"':
