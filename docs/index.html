@@ -13,27 +13,27 @@
 <span class="badge">Cynorra Apps</span>
 <nav><a href="./">Privacy Policy</a><a href="delete-account.html">Delete Account</a><a href="terms.html">Terms of Use</a><a href="support.html">Support</a></nav>
 <h1>Privacy Policy</h1>
-<p><strong>App:</strong> Global YDS (VocabMaster) &middot; <strong>Developer:</strong> Cynorra &middot; <strong>Package:</strong> <code>com.cynorra.vocabmaster.app</code><br>
-<strong>Last updated:</strong> October 17, 2026</p>
+<p><strong>App:</strong> Global YDS (VocabMaster) &middot; <strong>Developer:</strong> Cynorra &middot; <strong>Package:</strong> <code>com.cynorra.vocabmaster.app</code> (Android and iOS)<br>
+<strong>Last updated:</strong> December 26, 2026</p>
 
 <div id="account-deletion" class="box">
 <h2>Account &amp; Data Deletion</h2>
-<p>To delete your account and all associated data, email <a href="mailto:support@cynorra.com?subject=Account%20Deletion%20Request%20-%20Global%20YDS">support@cynorra.com</a> from your registered address with the subject <strong>Account Deletion Request - Global YDS</strong>. Your data is permanently deleted within 7 days. <a href="delete-account.html">Full details</a>.</p>
+<p>You can delete your account inside the app: Profile &gt; Delete account. To delete your account and all associated data by email instead, write to <a href="mailto:support@cynorra.com?subject=Account%20Deletion%20Request%20-%20Global%20YDS">support@cynorra.com</a> from your registered address with the subject <strong>Account Deletion Request - Global YDS</strong>. Your data is permanently deleted within 7 days. <a href="delete-account.html">Full details</a>.</p>
 </div>
 
 <h2>1. Data we process</h2>
 <ul>
-<li><strong>Account:</strong> email, username and password (stored hashed by Firebase Authentication). With Google Sign-In, your Google account email and name.</li>
-<li><strong>Progress:</strong> learned words, exam results, mistakes, scores and statistics, stored in Firebase Firestore linked to your account and locally on your device (Room/SQLite).</li>
-<li><strong>Leaderboard:</strong> your username and total score are visible to other users. Your email address is not shown.</li>
+<li><strong>Account:</strong> email, username and password (stored hashed by Firebase Authentication). With Google Sign-In, your Google account email and name. With Sign in with Apple (iOS), the name and email Apple shares, which can be a private relay address.</li>
+<li><strong>Progress:</strong> learned words, exam results, mistakes, scores and statistics, stored in Firebase Firestore linked to your account and locally on your device.</li>
+<li><strong>Leaderboard:</strong> your username and total score are visible to other users. Your full email address is not shown. If your account has no name, a username may be made from the part of your email before the @ sign (shortened on iOS).</li>
 <li><strong>Translation:</strong> when you look up a word, that word is sent to the MyMemory translation service (api.mymemory.translated.net). No account data is sent.</li>
-<li><strong>Analytics &amp; crashes:</strong> Firebase Analytics (usage statistics) and Firebase Crashlytics (crash reports, device model, OS version).</li>
-<li><strong>Advertising:</strong> Google AdMob may use the device advertising ID (AAID) and similar technical data to serve ads. Users in the EEA/UK see Google's UMP consent form and can change their choice at any time. You can reset or opt out of the advertising ID in Android Settings &gt; Google &gt; Ads.</li>
-<li><strong>Notifications:</strong> daily reminders are scheduled locally on your device; no data is sent to a server. You can disable them in Android settings.</li>
+<li><strong>Analytics &amp; crashes (Android):</strong> Firebase Analytics (usage statistics) and Firebase Crashlytics (crash reports, device model, OS version).</li>
+<li><strong>Advertising:</strong> Google AdMob may use the device advertising ID (AAID on Android, IDFA on iOS) and similar technical data to serve ads. Users in the EEA/UK see Google's UMP consent form and can change their choice at any time. You can reset or opt out of the advertising ID in Android Settings &gt; Google &gt; Ads. On iOS the advertising ID is only available if you allow tracking when the app asks; you can change this in Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
+<li><strong>Notifications:</strong> daily reminders are scheduled locally on your device; no data is sent to a server. You can disable them in your device settings.</li>
 </ul>
 
 <h2>2. Sharing</h2>
-<p>We do not sell your data. It is processed only by the services that run the app: Google Play Services, Firebase (Authentication, Firestore, Analytics, Crashlytics, Remote Config), Google AdMob and MyMemory (translation), each governed by its own privacy policy. Data is encrypted in transit (HTTPS).</p>
+<p>We do not sell your data. It is processed only by the services that run the app: Google Play Services (Android), Google Sign-In, Apple (Sign in with Apple), Firebase (Authentication, Firestore, Analytics, Crashlytics, Remote Config), Google AdMob and MyMemory (translation), each governed by its own privacy policy. Data is encrypted in transit (HTTPS).</p>
 
 <h2>3. Retention</h2>
 <p>Account data is kept until you delete your account and is removed within 7 days of a deletion request. Analytics and crash data follow Google's standard retention periods.</p>
