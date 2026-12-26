@@ -122,6 +122,8 @@ struct ProfileView: View {
                 }
                 Button(L("profile_logout")) { try? Auth.auth().signOut() }
                 Button(L("account_delete_button"), role: .destructive) { confirmDelete = true }
+            } footer: {
+                Text(L("trademark_notice"))
             }
         }
         .navigationTitle(L("nav_profile"))

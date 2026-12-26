@@ -1,4 +1,4 @@
-"app_name" = "VocabMaster: Learn English";
+"app_name" = "IELTS TOEFL TOEIC Vocabulary";
 "nav_discover" = "Entdecken";
 "nav_words" = "Wörter";
 "nav_exams" = "Prüfungen";
@@ -144,11 +144,12 @@
 "theme_dark" = "Dark";
 "profile_share" = "Recommend to Friends";
 "share_app_title" = "Share App";
-"share_app_text" = "I am studying English words and mock exams with IELTS TOEIC TOEFL English Prep. Join me!\n\n";
+"share_app_text" = "I am studying English words and mock exams with IELTS TOEFL TOEIC Vocabulary. Join me!\n\n";
 "share_score_text" = "I scored %1$d%% on my English mock exam! Join me:";
 "exam_share_score" = "Share Score";
 "network_offline_exam_hint" = "No internet connection. You can continue practicing your saved words from the Words tab.";
 "leaderboard_empty" = "Noch keine Punkte. Schließe eine Prüfung ab, um hier zu erscheinen.";
+"trademark_notice" = "IELTS, TOEFL, TOEIC, PTE and other exam names are trademarks of their owners. This app is an independent study aid, not affiliated with or endorsed by them.";
 "flash_title" = "Flashcards";
 "flash_tap" = "Tap to flip";
 "flash_hard" = "Hard";

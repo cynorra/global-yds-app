@@ -1,4 +1,4 @@
-"app_name" = "İngilizce Sınav: YDS & IELTS";
+"app_name" = "IELTS TOEFL TOEIC Vocabulary";
 "nav_discover" = "Keşfet";
 "nav_words" = "Kelimeler";
 "nav_exams" = "Sınavlar";
@@ -149,6 +149,7 @@
 "exam_share_score" = "Skorunu Paylaş";
 "network_offline_exam_hint" = "İnternet bağlantısı kurulamadı. Kelimeler sekmesinden kayıtlı kelimelerinizi çevrimdışı çalışmaya devam edebilirsiniz.";
 "leaderboard_empty" = "Henüz skor yok. Burada görünmek için bir sınav tamamla.";
+"trademark_notice" = "IELTS, TOEFL, TOEIC, PTE ve diğer sınav adları sahiplerinin ticari markalarıdır. Bu uygulama bağımsız bir çalışma aracıdır; onlarla bağlantılı veya onlarca onaylanmış değildir.";
 "flash_title" = "Kelime Kartları";
 "flash_tap" = "Çevirmek için dokun";
 "flash_hard" = "Zor";

@@ -180,8 +180,14 @@ enum Backend {
 
     static var username: String {
         guard let user = Auth.auth().currentUser, !user.isAnonymous else { return L("guest_name") }
-        if let name = user.displayName, !name.isEmpty { return name }
-        return user.email?.components(separatedBy: "@").first ?? L("guest_name")
+        let words = (user.displayName ?? "").split(separator: " ")
+        if let first = words.first {
+            return words.count > 1 ? "\(first) \(words[words.count - 1].prefix(1))." : String(first)
+        }
+        guard let email = user.email, !email.hasSuffix("@privaterelay.appleid.com") else {
+            return "Learner \(user.uid.prefix(4))"
+        }
+        return "\(email.prefix(3))***"
     }
 
     private static func userDoc(_ uid: String) -> DocumentReference { db.collection("users").document(uid) }
@@ -279,10 +285,12 @@ enum Backend {
     static func deleteAccount() async throws {
         guard let user = Auth.auth().currentUser else { return }
         // Firebase refuses to delete a stale login; find that out before removing any data.
-        if let last = user.metadata.lastSignInDate, !user.isAnonymous, Date().timeIntervalSince(last) > 240 {
+        if let last = user.metadata.lastSignInDate, !user.isAnonymous, !AppleAccount.isLinked(user), Date().timeIntervalSince(last) > 240 {
             throw NSError(domain: "account", code: 1,
                           userInfo: [NSLocalizedDescriptionKey: L("account_delete_reauth_required")])
         }
+        // Apple users confirm with Apple again, which also lets us revoke the app's access.
+        if AppleAccount.isLinked(user) { try await AppleAccount.confirmAndRevoke(user) }
         let doc = userDoc(user.uid)
         for name in ["examAttempts", "mistakes"] {
             if let snapshot = try? await doc.collection(name).getDocuments() {
