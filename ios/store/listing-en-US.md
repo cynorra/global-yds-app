@@ -3,7 +3,7 @@
 Name (30): IELTS TOEFL PTE Practice Tests
 Subtitle (30): TOEIC Vocabulary & Exam Prep
 Keywords (100): english,mock,words,flashcards,grammar,reading,academic,ibt,band,score,study,test,yds,sat,gre
-Home screen name: IELTS TOEIC TOEFL English Prep
+Home screen name: IELTS TOEFL
 Category: Education / Reference
 Support URL: https://cynorra.github.io/global-yds-app/
 Privacy URL: https://cynorra.github.io/global-yds-app/
