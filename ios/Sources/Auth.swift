@@ -1,4 +1,6 @@
 import FirebaseAuth
+import FirebaseCore
+import GoogleSignIn
 import SwiftUI
 
 struct OnboardingView: View {
@@ -78,6 +80,10 @@ struct LoginView: View {
                 }
                 .font(.footnote)
                 Divider()
+                Button(action: google) {
+                    Label(L("login_google_button"), systemImage: "g.circle.fill").bold().frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered).controlSize(.large).disabled(busy)
                 Button(L("login_guest_button"), action: guest).disabled(busy)
             }
             .textFieldStyle(.roundedBorder)
@@ -100,6 +106,23 @@ struct LoginView: View {
             } else {
                 _ = try await Auth.auth().signIn(withEmail: mail, password: password)
             }
+        }
+    }
+
+    private func google() {
+        guard let clientID = FirebaseApp.app()?.options.clientID, let root = Ads.root else { return }
+        message = nil
+        GIDSignIn.sharedInstance.configuration = GIDConfiguration(clientID: clientID)
+        GIDSignIn.sharedInstance.signIn(withPresenting: root) { result, error in
+            guard let user = result?.user, let idToken = user.idToken?.tokenString else {
+                // Closing the Google sheet is not an error worth showing.
+                if let error, (error as NSError).code != GIDSignInError.canceled.rawValue {
+                    message = error.localizedDescription
+                }
+                return
+            }
+            let credential = GoogleAuthProvider.credential(withIDToken: idToken, accessToken: user.accessToken.tokenString)
+            run { _ = try await Auth.auth().signIn(with: credential) }
         }
     }
 

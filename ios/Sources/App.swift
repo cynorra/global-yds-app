@@ -1,5 +1,6 @@
 import FirebaseAuth
 import FirebaseCore
+import GoogleSignIn
 import SwiftUI
 
 @main
@@ -16,6 +17,7 @@ struct ExamPrepApp: App {
                 .environmentObject(ads)
                 .tint(Theme.primary)
                 .preferredColorScheme(store.colorScheme)
+                .onOpenURL { GIDSignIn.sharedInstance.handle($0) }
         }
     }
 }
