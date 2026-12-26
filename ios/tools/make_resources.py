@@ -35,6 +35,10 @@ EXTRA = {
     "forgot_password": ("Forgot password?", "Şifremi unuttum"),
 }
 
+# The other languages of the iOS-only texts.
+with open("ios/tools/extra_strings.json", encoding="utf-8") as f:
+    TRANSLATED = json.load(f)
+
 def android_strings(folder):
     out = {}
     for node in ET.parse(f"{RES}/{folder}/strings.xml").getroot():
@@ -58,7 +62,7 @@ base = android_strings("values")
 for lang, folder in LANGS.items():
     merged = {**base, **android_strings(folder)}
     for key, (en, tr) in EXTRA.items():
-        merged[key] = tr if lang == "tr" else en
+        merged[key] = tr if lang == "tr" else TRANSLATED.get(lang, {}).get(key, en)
     os.makedirs(f"{OUT}/{lang}.lproj", exist_ok=True)
     with open(f"{OUT}/{lang}.lproj/Localizable.strings", "w", encoding="utf-8") as f:
         for key, value in merged.items():
