@@ -21,8 +21,7 @@ Prepare for your English exam a few minutes a day.
 
 You can start as a guest; no account is needed.
 
-IELTS, TOEFL, TOEIC, PTE and other exam names are trademarks of their respective owners.
-This app is an independent study aid and is not affiliated with or endorsed by them.
+IELTS, TOEFL, TOEIC, Cambridge, SAT, PTE, Duolingo English Test, GRE, GMAT, EIKEN and YDS are trademarks of their respective owners. This is an independent study app and is not affiliated with or endorsed by any exam provider.
 
 ## Review notes
 No demo account is needed: tap the guest button on the sign-in screen.
